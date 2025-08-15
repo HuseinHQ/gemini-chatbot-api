@@ -1,0 +1,123 @@
+/* Additional custom styles for the redesigned UI */
+
+/* Custom scrollbar styling */
+#chat-box::-webkit-scrollbar,
+#ai-responses::-webkit-scrollbar {
+  width: 6px;
+}
+
+#chat-box::-webkit-scrollbar-track,
+#ai-responses::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+#chat-box::-webkit-scrollbar-thumb,
+#ai-responses::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+#chat-box::-webkit-scrollbar-thumb:hover,
+#ai-responses::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Message styling improvements */
+.message-user {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin-left: auto;
+  border-radius: 18px 18px 4px 18px;
+}
+
+/* AI Response formatting */
+#ai-responses pre {
+  position: relative;
+}
+
+#ai-responses pre::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 12px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+/* Copy button for code blocks */
+#ai-responses pre:hover::after {
+  content: "Copy";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #9ca3af;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .w-1\/3 {
+    width: 100%;
+  }
+
+  .flex-1 {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 8px;
+  }
+
+  main {
+    gap: 8px;
+  }
+
+  .rounded-2xl {
+    border-radius: 12px;
+  }
+}
+
+/* Animation for new messages */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.3s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInFromLeft 0.3s ease-out;
+}
